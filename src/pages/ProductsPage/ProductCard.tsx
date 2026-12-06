@@ -1,4 +1,7 @@
+import { useNavigate } from "react-router";
+
 type propsType = {
+  id: string;
   img: string;
   title: string;
   new: boolean;
@@ -7,8 +10,13 @@ type propsType = {
 };
 
 const ProductCard = (props: propsType) => {
+  const navigate = useNavigate();
+  const goToDetail = () => {
+    navigate(`/product/${props.id}`);
+  };
+
   return (
-    <div className="productCard">
+    <div className="productCard" onClick={() => goToDetail()}>
       <img src={props.img} alt="" />
       {props.choice ? <div>Conscious choice</div> : ""}
       <div>{props.title}</div>

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import ProductCard from "../ProductsPage/ProductCard";
 import { Col, Container, Row } from "react-bootstrap";
-import { useNavigate } from "react-router";
 
 type Product = {
   id: string;
@@ -12,9 +11,8 @@ type Product = {
   choice: boolean;
 };
 
-const HomePage = ({ authenticate }: { authenticate: boolean }) => {
+const HomePage = () => {
   const [productList, setProductList] = useState<Product[]>([]);
-  const navigate = useNavigate();
   const getProducts = async () => {
     let url = "http://localhost:5000/products";
     let response = await fetch(url);
@@ -23,18 +21,8 @@ const HomePage = ({ authenticate }: { authenticate: boolean }) => {
     console.log(data);
     setProductList(data);
   };
-  const goToDetail = (id: string) => {
-    console.log(authenticate);
-
-    if (authenticate) {
-      navigate(`/product/${id}`);
-    } else {
-      navigate(`/login`);
-    }
-  };
 
   useEffect(() => {
-    console.log(authenticate);
     getProducts();
   }, []);
 
@@ -43,8 +31,9 @@ const HomePage = ({ authenticate }: { authenticate: boolean }) => {
       <Container>
         <Row>
           {productList.map((list) => (
-            <Col key={list.id} lg="3" onClick={() => goToDetail(list.id)}>
+            <Col key={list.id} lg="3">
               <ProductCard
+                id={list.id}
                 img={list.img}
                 new={list.new}
                 price={list.price}
