@@ -4,6 +4,7 @@
   align-items: center;
   margin: 20px;
   gap: 5px;
+  cursor: pointer;
 }
 
 .nav-section {
@@ -42,4 +43,13 @@
 .search-input-area input {
   border: none;
   outline: none;
+}
+
+.productCard {
+  cursor: pointer;
+}
+
+.productCard:hover {
+  transform: scale(1.1);
+  transition: 0.1s;
 }

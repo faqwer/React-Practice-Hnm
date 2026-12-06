@@ -1,16 +1,30 @@
+import type { Dispatch, SetStateAction } from "react";
 import { faSearch, faUserAlt } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Link } from "react-router";
+import { useNavigate } from "react-router";
 
-const Navber = () => {
+type NavberProps = {
+  authenticate: boolean;
+  setAthenticate: Dispatch<SetStateAction<boolean>>;
+};
+
+const Navber = (props: NavberProps) => {
   const menuList: string[] = ["여성", "남성", "신생아/유아", "아동"];
+  const navigate = useNavigate();
+  const goToLogin = () => {
+    if (props.authenticate) {
+      props.setAthenticate(false);
+    } else {
+      navigate("/login");
+    }
+  };
 
   return (
     <div>
       <div>
-        <div className="login-butten">
+        <div className="login-butten" onClick={goToLogin}>
           <FontAwesomeIcon icon={faUserAlt} />
-          <Link to="/login">login</Link>
+          <div>{props.authenticate ? "Logout" : "Login"}</div>
         </div>
       </div>
       <div className="nav-section">

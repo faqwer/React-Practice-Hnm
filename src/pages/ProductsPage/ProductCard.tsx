@@ -8,7 +8,7 @@ type propsType = {
 
 const ProductCard = (props: propsType) => {
   return (
-    <div>
+    <div className="productCard">
       <img src={props.img} alt="" />
       {props.choice ? <div>Conscious choice</div> : ""}
       <div>{props.title}</div>
