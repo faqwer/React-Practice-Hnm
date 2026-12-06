@@ -23,7 +23,7 @@ const Navber = () => {
       <div className="menu-area">
         <ul className="menu-list">
           {menuList.map((list) => (
-            <li>{list}</li>
+            <li key={list}>{list}</li>
           ))}
         </ul>
         <div className="search-input-area">
