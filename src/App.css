@@ -48,8 +48,29 @@
 .productCard {
   cursor: pointer;
 }
+.productCard img {
+  width: 100%;
+}
 
 .productCard:hover {
   transform: scale(1.1);
   transition: 0.1s;
+}
+
+.product-detail {
+  margin-top: 20px;
+}
+
+.product-detail .detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product-detail .detail select {
+  width: fit-content;
+}
+
+.product-detail .detail .title {
+  font-size: 25px;
 }
